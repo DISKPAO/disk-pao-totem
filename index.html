@@ -1,13 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#17365d">
 
   <title>DISK PÃO - TOTEM DE PONTO</title>
 
+  <!-- Biblioteca QR Code (versão fixada 2.3.8, a mesma da página antiga que funciona) -->
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
   <style>
@@ -64,6 +64,7 @@
       object-fit: cover;
     }
 
+  
     .status {
       font-size: 20px;
       font-weight: bold;
@@ -178,25 +179,28 @@
       }
     }
   </style>
+
+  <style>
+    /* Totem v40 (GitHub Pages) - redesign profissional, camada visual sobre a base acima */
+    body{background:linear-gradient(180deg,#0f2745,#17365d 55%,#1f4e7e);background-attachment:fixed;font-family:'Segoe UI',Arial,Helvetica,sans-serif;overflow-x:hidden}.totem{width:100vw;max-width:none;min-height:100vh;min-height:100dvh;background:transparent;padding:12px 16px 20px}.logo{color:#fff;font-size:52px;letter-spacing:1px;display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:2px}.logo .marca-icone{width:64px;height:64px;flex:0 0 64px;border-radius:13px;background:rgba(212,160,23,.16);border:1px solid rgba(212,160,23,.6);display:flex;align-items:center;justify-content:center}.logo .marca-icone svg{width:42px;height:42px}.titulo{color:#d4a017;font-size:26px;letter-spacing:5px;margin-bottom:10px}.relogio{margin:0 0 12px}.relogio-hora{color:#fff;font-size:clamp(96px,18vw,132px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:2px;text-shadow:0 3px 14px rgba(0,0,0,.35)}.relogio-data{color:#dbe6f2;font-size:23px;margin-top:10px;text-transform:capitalize}.camera{position:relative;width:100%;max-width:780px;margin:0 auto 14px auto}#leitor{max-width:780px;min-height:360px;aspect-ratio:1/1;margin:auto;background:#000;border-radius:18px;overflow:hidden;border:2px solid rgba(212,160,23,.75);box-shadow:0 10px 30px rgba(0,0,0,.4)}#leitor video{border-radius:16px}.canto{position:absolute;width:56px;height:56px;border:6px solid #d4a017;pointer-events:none;z-index:5}.c-esq-sup{top:-6px;left:-6px;border-right:none;border-bottom:none;border-radius:8px 0 0 0}.c-dir-sup{top:-6px;right:-6px;border-left:none;border-bottom:none;border-radius:0 8px 0 0}.c-esq-inf{bottom:-6px;left:-6px;border-right:none;border-top:none;border-radius:0 0 0 8px}.c-dir-inf{bottom:-6px;right:-6px;border-left:none;border-top:none;border-radius:0 0 8px 0}.status{font-size:clamp(26px,5vw,30px);color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:16px 20px;margin:0 auto 12px;min-height:30px;max-width:820px;white-space:pre-line}.versao-totem{font-size:20px;letter-spacing:2px;opacity:.85;vertical-align:middle}.status.erro{background:#fdecea;color:#a00000;border-color:#ff8a80}.status.sucesso{background:#d9f7df;color:#146c2e;border-color:#7fd6a0}.status.aguardando{background:#fff4cc;color:#805f00;border-color:#e8c96a}.funcionario{display:none;background:#fff;border-top:5px solid #d4a017;border-radius:16px;padding:26px;margin:6px auto 0;box-shadow:0 10px 28px rgba(0,0,0,.28);max-width:820px}.nome{font-size:clamp(44px,8vw,54px);color:#17365d}.matricula{font-size:24px;color:#5a6b80}.instrucao{font-size:26px;color:#17365d;font-weight:700}.botoes{gap:14px;margin-top:18px}.botao{min-height:100px;border-radius:16px;font-size:clamp(26px,4.5vw,30px);box-shadow:0 4px 14px rgba(0,0,0,.18)}.botao.entrada{background:#1e7e34;color:#fff}.botao.almoco{background:#b7791f;color:#fff}.botao.volta{background:#1f4e7e;color:#fff}.botao.saida{background:#a00000;color:#fff}.botao:disabled{opacity:.45}.mensagem-registro{font-size:28px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.22);max-width:820px;margin-left:auto;margin-right:auto}.mensagem-sucesso{background:#d9f7df;color:#146c2e;border:2px solid #4caf7d}.mensagem-erro{background:#ffe9e9;color:#a00000;border:2px solid #e57373}.horario-registro{font-size:64px;font-variant-numeric:tabular-nums}.reiniciar{background:#fff;color:#17365d;border:2px solid #d4a017;font-weight:700}.botao-ativar-camera{display:none;width:100%;max-width:780px;margin:14px auto 0;min-height:88px;border-radius:16px;border:3px solid #d4a017;background:#1e7e34;color:#fff;font-family:inherit;font-size:clamp(26px,4.5vw,32px);font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}.botao-ativar-camera.visivel{display:block}@media(max-width:500px){.totem{padding:16px}.logo{font-size:36px}.titulo{font-size:20px;letter-spacing:3px}.relogio-hora{font-size:84px}.relogio-data{font-size:20px}.nome{font-size:34px}.botoes{grid-template-columns:1fr}.botao{min-height:88px}.horario-registro{font-size:52px}.mensagem-registro{font-size:26px}}@media(orientation:landscape) and (max-height:560px){.totem{width:100vw;max-width:none;padding:10px 20px 16px;justify-content:flex-start}.logo{font-size:34px;margin-bottom:0}.titulo{font-size:18px;margin-bottom:8px}.topo-paisagem{display:flex;align-items:center;justify-content:center;gap:36px;margin-bottom:8px}.relogio{margin:0;text-align:left}.relogio-hora{font-size:68px}.relogio-data{font-size:19px;margin-top:4px}.camera{max-width:430px;flex:0 0 430px;margin:0}#leitor{min-height:300px}.status{font-size:22px;padding:12px 16px;margin-bottom:10px}.botoes{grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.botao{min-height:84px;font-size:22px;padding:10px}.funcionario{padding:16px}.nome{font-size:34px}.mensagem-registro{font-size:24px;padding:14px}.horario-registro{font-size:48px}}
+  </style>
 </head>
 
 <body>
 
   <div class="totem">
 
-    <div class="logo">
-      DISK PÃO
-    </div>
+    <div class="logo"><span class="marca-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M12 8C12 5 10 3 7 3c0 3 2 5 5 5z"/><path d="M12 8c0-3 2-5 5-5 0 3-2 5-5 5z"/><path d="M12 13c0-3-2-5-5-5 0 3 2 5 5 5z"/><path d="M12 13c0-3 2-5 5-5 0 3-2 5-5 5z"/><path d="M12 18c0-3-2-5-5-5 0 3 2 5 5 5z"/><path d="M12 18c0-3 2-5 5-5 0 3-2 5 5 5z"/></svg></span>DISK PÃO</div>
 
-    <div class="titulo">
-      TOTEM DE PONTO
-    </div>
+    <div class="titulo">TOTEM DE PONTO <span class="versao-totem">v40</span></div>
 
-    <div id="leitor"></div>
+    <div class="topo-paisagem"><div class="relogio"><div id="relogio" class="relogio-hora">--:--:--</div><div id="dataHoje" class="relogio-data"></div></div>
 
-    <div id="status" class="status">
-      Preparando a câmera...
-    </div>
+    <div class="camera"><div id="leitor"></div><span class="canto c-esq-sup"></span><span class="canto c-dir-sup"></span><span class="canto c-esq-inf"></span><span class="canto c-dir-inf"></span></div></div>
+
+    <button id="botaoAtivarCamera" class="botao-ativar-camera" type="button" onclick="ativarCameraTotem()">📷 Toque para ativar a câmera</button>
+
+    <div id="status" class="status">Aponte a câmera para o QR Code</div>
 
     <div id="funcionario" class="funcionario">
 
@@ -213,41 +217,54 @@
       <div class="botoes">
 
         <button
-          class="botao-entrada"
+          type="button"
+          id="btnEntrada"
+          class="botao entrada"
           data-tipo="ENTRADA"
           onclick="registrar('ENTRADA')">
           ENTRADA
         </button>
 
         <button
-          class="botao-saida-almoco"
+          type="button"
+          id="btnSaidaAlmoco"
+          class="botao almoco"
           data-tipo="SAIDA ALMOCO"
           onclick="registrar('SAIDA ALMOCO')">
           SAÍDA ALMOÇO
         </button>
 
         <button
-          class="botao-volta-almoco"
+          type="button"
+          id="btnVoltaAlmoco"
+          class="botao volta"
           data-tipo="VOLTA ALMOCO"
           onclick="registrar('VOLTA ALMOCO')">
           VOLTA ALMOÇO
         </button>
 
         <button
-          class="botao-saida"
+          type="button"
+          id="btnSaida"
+          class="botao saida"
           data-tipo="SAIDA"
           onclick="registrar('SAIDA')">
           SAÍDA
         </button>
 
       </div>
+
+      <div id="mensagemRegistro" class="mensagem-registro"></div>
+
+      <button type="button" class="reiniciar" onclick="reiniciarLeitor()">NOVO FUNCIONÁRIO</button>
+
     </div>
   </div>
 
   <script>
 
     // =====================================================
-    // URL OFICIAL DO APPS SCRIPT
+    // URL OFICIAL DO APPS SCRIPT (a mesma da página antiga)
     // =====================================================
 
     const URL_APPS_SCRIPT =
@@ -256,31 +273,54 @@
 
     let processando = false;
     let funcionarioAtual = null;
-    let leitorQR = null;
+    let leitor = null;
     let cameraIniciada = false;
+    let processandoRegistro = false;
+
+
+    document.addEventListener("DOMContentLoaded", function() {
+      desabilitarBotoes();
+    });
+
+
+    // =====================================================
+    // RELÓGIO AO VIVO + MANTER A TELA ACESA
+    // =====================================================
+
+    function iniciarRelogioTotem(){function tick(){var r=document.getElementById("relogio");if(r)r.textContent=obterHorarioAtual();var d=document.getElementById("dataHoje");if(d)d.textContent=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long",year:"numeric"});}tick();setInterval(tick,1000);if("wakeLock" in navigator){var manterAcordado=function(){navigator.wakeLock.request("screen").catch(function(){});};manterAcordado();document.addEventListener("visibilitychange",function(){if(!document.hidden)manterAcordado();});}}
+
+    function obterHorarioAtual(){
+      var agora = new Date();
+      var horas = String(agora.getHours()).padStart(2, "0");
+      var minutos = String(agora.getMinutes()).padStart(2, "0");
+      var segundos = String(agora.getSeconds()).padStart(2, "0");
+      return horas + ":" + minutos + ":" + segundos;
+    }
 
 
     // =====================================================
     // ATUALIZAR STATUS
     // =====================================================
 
-    function atualizarStatus(mensagem, classe = "status") {
+    function atualizarStatus(mensagem, classe) {
 
-      const status = document.getElementById("status");
+      var status = document.getElementById("status");
 
-      status.className = classe;
+      if (!status) return;
+
+      status.className = classe || "status";
       status.innerText = mensagem;
 
     }
 
 
     // =====================================================
-    // ENVIAR DADOS PARA O APPS SCRIPT
+    // ENVIAR DADOS PARA O APPS SCRIPT (contrato da página antiga, intacto)
     // =====================================================
 
     async function enviarParaAppsScript(dados) {
 
-      const resposta = await fetch(URL_APPS_SCRIPT, {
+      var resposta = await fetch(URL_APPS_SCRIPT, {
 
         method: "POST",
 
@@ -310,131 +350,136 @@
     // QR CODE LIDO
     // =====================================================
 
-    async function qrCodeLido(codigo) {
+    function qrCodeLido(codigo) {
 
-      if (processando) {
-        return;
-      }
+      if (processando) return;
 
       processando = true;
 
-      atualizarStatus("Identificando funcionário...");
+      atualizarStatus("Processando...", "status aguardando");
 
-      try {
-
-        const resultado = await enviarParaAppsScript({
-
-          acao: "identificar",
-
-          codigoQR: codigo
-
-        });
-
-        mostrarFuncionario(resultado);
-
-      } catch (erro) {
-
-        mostrarErro(erro);
-
-      }
+      enviarParaAppsScript({
+        acao: "identificar",
+        codigoQR: String(codigo).trim()
+      })
+      .then(mostrarFuncionario)
+      .catch(mostrarErro);
 
     }
 
 
     // =====================================================
-    // CONFIGURAR BOTÕES CONFORME A JORNADA
+    // CONFIGURAR BOTÕES DE ACORDO COM A JORNADA
     // =====================================================
 
     function configurarBotoesJornada(tipoJornada) {
 
-      const tipo = String(
-        tipoJornada || "NORMAL"
-      ).trim().toUpperCase();
+      var btnEntrada = document.getElementById("btnEntrada");
+      var btnSaidaAlmoco = document.getElementById("btnSaidaAlmoco");
+      var btnVoltaAlmoco = document.getElementById("btnVoltaAlmoco");
+      var btnSaida = document.getElementById("btnSaida");
 
-      const jornadaSemIntervalo =
-        tipo === "SEM_INTERVALO" ||
-        tipo === "HORA CORRIDA" ||
-        tipo === "HORA_CORRIDA";
+      if (btnEntrada) btnEntrada.style.display = "block";
+      if (btnSaidaAlmoco) btnSaidaAlmoco.style.display = "block";
+      if (btnVoltaAlmoco) btnVoltaAlmoco.style.display = "block";
+      if (btnSaida) btnSaida.style.display = "block";
 
-      const botoes = document.querySelectorAll(
-        ".botoes button"
-      );
+      if (tipoJornada === "SEM_INTERVALO" || tipoJornada === "HORA CORRIDA") {
 
-      botoes.forEach(function(botao) {
+        if (btnSaidaAlmoco) btnSaidaAlmoco.style.display = "none";
+        if (btnVoltaAlmoco) btnVoltaAlmoco.style.display = "none";
 
-        const tipoBotao = botao.dataset.tipo;
+      }
 
-        const ehBotaoAlmoco =
-          tipoBotao === "SAIDA ALMOCO" ||
-          tipoBotao === "VOLTA ALMOCO";
+    }
 
-        botao.style.display =
-          jornadaSemIntervalo && ehBotaoAlmoco
-            ? "none"
-            : "block";
 
-        botao.disabled = false;
+    function desabilitarBotoes() {
+
+      var btns = [
+        "btnEntrada",
+        "btnSaidaAlmoco",
+        "btnVoltaAlmoco",
+        "btnSaida"
+      ];
+
+      btns.forEach(function(id) {
+
+        var botao = document.getElementById(id);
+
+        if (botao) botao.disabled = true;
 
       });
 
-      const descricao =
-        jornadaSemIntervalo
-          ? "JORNADA SEM INTERVALO"
-          : tipo === "FOLGA"
-            ? "FOLGA"
-            : "JORNADA NORMAL";
+    }
 
-      document.getElementById("tipoJornada").innerText =
-        descricao;
+
+    function habilitarBotoes() {
+
+      var btns = [
+        "btnEntrada",
+        "btnSaidaAlmoco",
+        "btnVoltaAlmoco",
+        "btnSaida"
+      ];
+
+      btns.forEach(function(id) {
+
+        var botao = document.getElementById(id);
+
+        if (botao) botao.disabled = false;
+
+      });
 
     }
 
 
     // =====================================================
-    // MOSTRAR FUNCIONÁRIO
+    // MOSTRAR FUNCIONÁRIO IDENTIFICADO
     // =====================================================
 
-    function mostrarFuncionario(resultado) {
+    function mostrarFuncionario(resposta) {
 
-      if (!resultado || !resultado.encontrado) {
+      if (!resposta.encontrado) {
 
-        funcionarioAtual = null;
-
-        atualizarStatus(
-
-          resultado && resultado.mensagem
-            ? resultado.mensagem
-            : "Funcionário não encontrado.",
-
-          "status erro"
-
-        );
-
-        setTimeout(reiniciarLeitor, 3000);
-
+        mostrarErro(resposta.mensagem || "Funcionário não encontrado.");
         return;
 
       }
 
-      funcionarioAtual = resultado;
+      funcionarioAtual = {
 
-      configurarBotoesJornada(
-        resultado.tipoJornada
-      );
+        nome: resposta.nome,
+        matricula: resposta.matricula,
+        tipoJornada: resposta.tipoJornada
 
-      atualizarStatus(
-        "Funcionário identificado",
-        "status sucesso"
-      );
+      };
 
-      document.getElementById("nome").innerText =
-        resultado.nome || "";
+      document.getElementById("nome").innerText = resposta.nome;
+      document.getElementById("matricula").innerText = "Matrícula: " + resposta.matricula;
 
-      document.getElementById("matricula").innerText =
-        "Matrícula: " + (resultado.matricula || "");
+      var tipoJornadaDiv = document.getElementById("tipoJornada");
 
-      document.getElementById("funcionario").style.display =
-        "block";
+      if (resposta.tipoJornada === "FOLGA") {
+
+        tipoJornadaDiv.innerText = "FOLGA";
+
+      } else if (resposta.tipoJornada === "SEM_INTERVALO" || resposta.tipoJornada === "HORA CORRIDA") {
+
+        tipoJornadaDiv.innerText = "JORNADA SEM INTERVALO";
+
+      } else {
+
+        tipoJornadaDiv.innerText = "JORNADA NORMAL";
+
+      }
+
+      configurarBotoesJornada(resposta.tipoJornada);
+      habilitarBotoes();
+
+      document.getElementById("funcionario").style.display = "block";
+
+      atualizarStatus("Funcionário identificado", "status sucesso");
 
     }
 
@@ -443,316 +488,105 @@
     // REGISTRAR PONTO
     // =====================================================
 
-    async function registrar(tipo) {
+    function registrar(tipo) {
 
-      if (!funcionarioAtual || processando === false) {
-        return;
-      }
+      if (!funcionarioAtual || processandoRegistro) return;
 
-      const tipoJornada = String(
-        funcionarioAtual.tipoJornada || "NORMAL"
-      ).trim().toUpperCase();
+      processandoRegistro = true;
 
-      const jornadaSemIntervalo =
-        tipoJornada === "SEM_INTERVALO" ||
-        tipoJornada === "HORA CORRIDA" ||
-        tipoJornada === "HORA_CORRIDA";
+      var mensagemRegistro = document.getElementById("mensagemRegistro");
 
-      if (
-        jornadaSemIntervalo &&
-        (
-          tipo === "SAIDA ALMOCO" ||
-          tipo === "VOLTA ALMOCO"
-        )
-      ) {
+      mensagemRegistro.className = "mensagem-registro";
+      mensagemRegistro.innerText = "Registrando " + tipo.toLowerCase() + "...";
 
-        atualizarStatus(
-          "Esta jornada não possui intervalo para almoço.",
-          "status erro"
-        );
-
-        return;
-
-      }
-
-      const botoes = document.querySelectorAll(
-        ".botoes button"
-      );
-
-      botoes.forEach(function(botao) {
-        botao.disabled = true;
+      enviarParaAppsScript({
+        acao: "registrar",
+        matricula: funcionarioAtual.matricula,
+        nome: funcionarioAtual.nome,
+        tipo: tipo
+      })
+      .then(function(resposta) {
+        registroConcluido(resposta, tipo);
+      })
+      .catch(function(erro) {
+        registroFalhou(erro, tipo);
       });
-
-      atualizarStatus("Registrando ponto...");
-
-      try {
-
-        const resultado = await enviarParaAppsScript({
-
-          acao: "registrar",
-
-          matricula: funcionarioAtual.matricula,
-
-          nome: funcionarioAtual.nome,
-
-          tipo: tipo
-
-        });
-
-        if (!resultado || !resultado.sucesso) {
-
-          throw new Error(
-
-            resultado && resultado.mensagem
-              ? resultado.mensagem
-              : "Não foi possível registrar o ponto."
-
-          );
-
-        }
-
-        atualizarStatus(
-          resultado.mensagem || "PONTO REGISTRADO COM SUCESSO",
-          "status sucesso"
-        );
-
-        setTimeout(reiniciarLeitor, 2500);
-
-      } catch (erro) {
-
-        mostrarErro(erro);
-
-        botoes.forEach(function(botao) {
-
-          if (botao.style.display !== "none") {
-            botao.disabled = false;
-          }
-
-        });
-
-      }
 
     }
 
 
-    // =====================================================
-    // MOSTRAR ERRO
-    // =====================================================
+    function registroConcluido(resposta, tipo) {
 
-    function mostrarErro(erro) {
+      var mensagemRegistro = document.getElementById("mensagemRegistro");
 
-      const mensagem =
-        erro && erro.message
-          ? erro.message
-          : String(erro);
+      if (resposta.sucesso) {
 
-      atualizarStatus(
-        "Erro: " + mensagem,
-        "status erro"
-      );
+        var horarioBatida = obterHorarioAtual();
+
+        mensagemRegistro.className = "mensagem-registro mensagem-sucesso";
+        mensagemRegistro.innerHTML =
+          "Ponto registrado com sucesso!<br>" +
+          "<span class='horario-registro'>" + horarioBatida + "</span><br>" +
+          resposta.mensagem;
+
+      } else {
+
+        mensagemRegistro.className = "mensagem-registro mensagem-erro";
+        mensagemRegistro.innerText = resposta.mensagem || "Não foi possível registrar o ponto.";
+
+      }
+
+      processandoRegistro = false;
+
+      setTimeout(reiniciarLeitor, 2500);
+
+    }
+
+
+    function registroFalhou(erro, tipo) {
+
+      var mensagemRegistro = document.getElementById("mensagemRegistro");
+
+      mensagemRegistro.className = "mensagem-registro mensagem-erro";
+      mensagemRegistro.innerText = "Erro: " + erro.message;
+
+      processandoRegistro = false;
 
       setTimeout(reiniciarLeitor, 4000);
 
     }
 
 
-    // =====================================================
-    // REINICIAR LEITOR
-    // =====================================================
+    function mostrarErro(erro) {
+
+      var mensagem = (typeof erro === "string")
+        ? erro
+        : (erro && erro.message) || "Erro ao processar.";
+
+      atualizarStatus("Erro: " + mensagem, "status erro");
+
+      setTimeout(reiniciarLeitor, 4000);
+
+    }
+
 
     function reiniciarLeitor() {
 
       processando = false;
       funcionarioAtual = null;
+      processandoRegistro = false;
 
-      document.getElementById("funcionario").style.display =
-        "none";
+      var funcionarioDiv = document.getElementById("funcionario");
+      var mensagemRegistro = document.getElementById("mensagemRegistro");
 
-      document.querySelectorAll(
-        ".botoes button"
-      ).forEach(function(botao) {
+      if (funcionarioDiv) funcionarioDiv.style.display = "none";
+      if (mensagemRegistro) mensagemRegistro.innerText = "";
 
-        botao.disabled = false;
-        botao.style.display = "block";
+      desabilitarBotoes();
 
-      });
+      if (cameraIniciada) {
 
-      atualizarStatus(
-        cameraIniciada
-          ? "Aponte a câmera frontal para o QR Code"
-          : "Aguardando inicialização da câmera..."
-      );
-
-    }
-
-
-    // =====================================================
-    // INICIAR CÂMERA FRONTAL
-    // =====================================================
-
-    async function iniciarLeitor() {
-
-      const elementoLeitor =
-        document.getElementById("leitor");
-
-      try {
-
-        atualizarStatus("Preparando a câmera frontal...");
-
-        let tentativas = 0;
-
-        while (
-          typeof Html5Qrcode === "undefined" &&
-          tentativas < 30
-        ) {
-
-          await new Promise(function(resolve) {
-            setTimeout(resolve, 200);
-          });
-
-          tentativas++;
-
-        }
-
-        if (typeof Html5Qrcode === "undefined") {
-
-          throw new Error(
-            "A biblioteca QR Code não carregou. Verifique a conexão com a internet."
-          );
-
-        }
-
-        if (
-          !navigator.mediaDevices ||
-          !navigator.mediaDevices.getUserMedia
-        ) {
-
-          throw new Error(
-            "O navegador não disponibilizou acesso à câmera. Abra o Totem pelo Chrome usando HTTPS."
-          );
-
-        }
-
-        leitorQR = new Html5Qrcode("leitor");
-
-        const configuracao = {
-
-          fps: 10,
-
-          qrbox: function(largura, altura) {
-
-            const lado = Math.floor(
-              Math.min(largura, altura) * 0.72
-            );
-
-            return {
-              width: lado,
-              height: lado
-            };
-
-          },
-
-          aspectRatio: 1.0,
-
-          disableFlip: false
-
-        };
-
-
-        // PRIMEIRA TENTATIVA: CÂMERA FRONTAL
-
-        try {
-
-          await leitorQR.start(
-
-            { facingMode: "user" },
-
-            configuracao,
-
-            qrCodeLido,
-
-            function() {
-              // Ignora erros momentâneos de leitura.
-            }
-
-          );
-
-        } catch (erroCameraFrontal) {
-
-          // SEGUNDA TENTATIVA: LOCALIZAR CÂMERA FRONTAL
-
-          const cameras = await Html5Qrcode.getCameras();
-
-          if (!cameras || cameras.length === 0) {
-            throw erroCameraFrontal;
-          }
-
-          const cameraFrontal = cameras.find(
-            function(camera) {
-
-              const nome = (
-                camera.label || ""
-              ).toLowerCase();
-
-              return (
-                nome.includes("front") ||
-                nome.includes("user") ||
-                nome.includes("selfie") ||
-                nome.includes("frontal")
-              );
-
-            }
-          );
-
-          const cameraEscolhida = cameraFrontal
-            ? cameraFrontal.id
-            : cameras[0].id;
-
-          await leitorQR.start(
-
-            cameraEscolhida,
-
-            configuracao,
-
-            qrCodeLido,
-
-            function() {
-              // Ignora erros momentâneos de leitura.
-            }
-
-          );
-
-        }
-
-        cameraIniciada = true;
-
-        atualizarStatus(
-          "Aponte a câmera frontal para o QR Code"
-        );
-
-      } catch (erro) {
-
-        cameraIniciada = false;
-
-        console.error(
-          "Erro ao iniciar câmera frontal:",
-          erro
-        );
-
-        const mensagem = erro && erro.message
-          ? erro.message
-          : String(erro);
-
-        atualizarStatus(
-
-          "Não foi possível iniciar a câmera frontal: " +
-          mensagem,
-
-          "status erro"
-
-        );
-
-        elementoLeitor.innerHTML = "";
+        atualizarStatus("Aponte a câmera para o QR Code");
 
       }
 
@@ -760,15 +594,270 @@
 
 
     // =====================================================
-    // INICIAR SISTEMA
+    // CÂMERA — BOTÃO DE ATIVAR + CADEIA FRONTAL PRIMEIRO
     // =====================================================
 
-    window.addEventListener(
-      "load",
-      iniciarLeitor
-    );
+    function mostrarBotaoCamera() {
+
+      var botao = document.getElementById("botaoAtivarCamera");
+
+      if (botao) botao.classList.add("visivel");
+
+    }
+
+
+    function esconderBotaoCamera() {
+
+      var botao = document.getElementById("botaoAtivarCamera");
+
+      if (botao) botao.classList.remove("visivel");
+
+    }
+
+
+    function ativarCameraTotem() {
+
+      if (cameraIniciada) return;
+
+      atualizarStatus("Ativando a câmera… toque em Permitir quando o navegador perguntar.", "status aguardando");
+
+      iniciarLeitor();
+
+    }
+
+
+    function comTempoLimite(promessa, ms) {
+
+      return Promise.race([
+        promessa,
+        new Promise(function(_, rejeitar) {
+          setTimeout(function() {
+            var erro = new Error("Tempo esgotado");
+            erro.name = "TempoEsgotado";
+            rejeitar(erro);
+          }, ms);
+        })
+      ]);
+
+    }
+
+
+    function tentarIniciarCamera(indice) {
+
+      var configuracoes = [
+        { rotulo: "frontal (user)", restricoes: { facingMode: "user" } },
+        { rotulo: "qualquer câmera", restricoes: {} },
+        { rotulo: "traseira (environment)", restricoes: { facingMode: "environment" } }
+      ];
+
+      if (indice >= configuracoes.length) {
+        tentarPrimeiraCamera();
+        return;
+      }
+
+      var tentativa = configuracoes[indice];
+
+      atualizarStatus("Iniciando a câmera (" + tentativa.rotulo + ")…", "status aguardando");
+
+      comTempoLimite(
+        leitor.start(
+          tentativa.restricoes,
+          {
+            fps: 10,
+            qrbox: function(largura, altura) {
+              var lado = Math.floor(Math.min(largura, altura) * 0.72);
+              return { width: lado, height: lado };
+            },
+            aspectRatio: 1.0,
+            disableFlip: false
+          },
+          qrCodeLido,
+          function() {}
+        ),
+        8000
+      )
+      .then(function() {
+        cameraIniciada = true;
+        esconderBotaoCamera();
+        atualizarStatus("Aponte a câmera para o QR Code");
+      })
+      .catch(function(erro) {
+        falhaCamera(erro, tentativa.rotulo, indice);
+      });
+
+    }
+
+
+    function falhaCamera(erro, rotulo, indice) {
+
+      var nome = erro && erro.name ? erro.name : "Erro";
+
+      if (nome === "NotAllowedError" || nome === "SecurityError") {
+
+        mostrarErroCameraFinal("Câmera bloqueada neste aparelho.", nome, "", rotulo);
+        return;
+
+      }
+
+      if (nome === "TempoEsgotado") {
+
+        mostrarErroCameraFinal("A câmera não respondeu (tempo esgotado).", nome, "", rotulo);
+        return;
+
+      }
+
+      if (indice < 2) {
+        tentarIniciarCamera(indice + 1);
+        return;
+      }
+
+      mostrarErroCameraFinal("Não foi possível iniciar a câmera.", nome, (erro && erro.message) || "", rotulo);
+
+    }
+
+
+    function tentarPrimeiraCamera() {
+
+      if (typeof Html5Qrcode === "undefined" || !Html5Qrcode.getCameras) {
+        mostrarErroCameraFinal("Não foi possível iniciar a câmera.", "SemCameras", "", "lista de câmeras");
+        return;
+      }
+
+      var tentouIniciar = false;
+
+      comTempoLimite(Html5Qrcode.getCameras(), 8000)
+      .then(function(cameras) {
+
+        if (!cameras || !cameras.length) {
+          mostrarErroCameraFinal("Nenhuma câmera foi encontrada neste dispositivo.", "NotFoundError", "", "lista de câmeras");
+          return;
+        }
+
+        var frontal = null;
+
+        for (var i = 0; i < cameras.length; i++) {
+          var rotuloCamera = (cameras[i].label || "").toLowerCase();
+          if (rotuloCamera.indexOf("front") !== -1 || rotuloCamera.indexOf("user") !== -1 || rotuloCamera.indexOf("selfie") !== -1 || rotuloCamera.indexOf("frontal") !== -1) {
+            frontal = cameras[i];
+            break;
+          }
+        }
+
+        var cameraEscolhida = frontal || cameras[0];
+
+        atualizarStatus("Iniciando a câmera (" + (cameraEscolhida.label || "câmera 1") + ")…", "status aguardando");
+
+        tentouIniciar = true;
+
+        return comTempoLimite(
+          leitor.start(
+            cameraEscolhida.id,
+            {
+              fps: 10,
+              qrbox: function(largura, altura) {
+                var lado = Math.floor(Math.min(largura, altura) * 0.72);
+                return { width: lado, height: lado };
+              },
+              aspectRatio: 1.0,
+              disableFlip: false
+            },
+            qrCodeLido,
+            function() {}
+          ),
+          8000
+        );
+
+      })
+      .then(function() {
+        if (!tentouIniciar) return;
+        cameraIniciada = true;
+        esconderBotaoCamera();
+        atualizarStatus("Aponte a câmera para o QR Code");
+      })
+      .catch(function(erro) {
+        var nome = erro && erro.name ? erro.name : "Erro";
+        var detalhe = (erro && erro.message) || "";
+        if (nome === "NotAllowedError" || nome === "SecurityError") {
+          mostrarErroCameraFinal("Câmera bloqueada neste aparelho.", nome, "", "lista de câmeras");
+        } else if (nome === "TempoEsgotado") {
+          mostrarErroCameraFinal("A câmera não respondeu (tempo esgotado).", nome, "", "lista de câmeras");
+        } else {
+          mostrarErroCameraFinal("Não foi possível iniciar a câmera.", nome, detalhe, "lista de câmeras");
+        }
+      });
+
+    }
+
+
+    function mostrarErroCameraFinal(st, nome, detalhe, rotulo) {
+
+      var texto = st;
+
+      if (nome === "NotAllowedError" || nome === "SecurityError") {
+        texto += "\nPara liberar: toque no cadeado da barra de endereços → Permissões → Câmera → Permitir → recarregue a página.";
+      }
+
+      texto += "\nDiagnóstico: " + nome;
+
+      if (detalhe) texto += " — " + detalhe;
+
+      texto += " (tentativa: " + rotulo + ")";
+
+      atualizarStatus(texto, "status erro");
+
+      mostrarBotaoCamera();
+
+    }
+
+
+    function iniciarLeitor() {
+
+      if (cameraIniciada) return;
+
+      if (window.location.protocol !== "https:" && window.location.hostname !== "localhost") {
+        mostrarErroCameraFinal("A câmera exige uma conexão segura (HTTPS).", "SecurityError", "", "verificação de contexto");
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        mostrarErroCameraFinal("Este navegador não permite acesso à câmera.", "SemSuporte", "", "verificação de contexto");
+        return;
+      }
+
+      var tentativas = 0;
+
+      var aguardarBiblioteca = setInterval(function() {
+
+        tentativas++;
+
+        if (typeof Html5Qrcode !== "undefined") {
+
+          clearInterval(aguardarBiblioteca);
+
+          leitor = new Html5Qrcode("leitor");
+
+          tentarIniciarCamera(0);
+
+        } else if (tentativas >= 30) {
+
+          clearInterval(aguardarBiblioteca);
+
+          mostrarErroCameraFinal("A biblioteca QR Code não carregou. Verifique a conexão com a internet.", "SemBiblioteca", "", "carregamento da biblioteca");
+
+        }
+
+      }, 200);
+
+    }
+
+
+    window.addEventListener("load", function() {
+      iniciarRelogioTotem();
+      iniciarLeitor();
+    });
 
   </script>
 
 </body>
+
 </html>
