@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PONTO LOJA — Disk Pão</title>
+<meta name="description" content="PONTO LOJA — Disk Pão: registro de ponto da loja Disk Pão.">
+<meta name="theme-color" content="#17365d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PONTO LOJA — Disk Pão">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: #17365d; color: #ffffff; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; display: flex; align-items: center; justify-content: center; text-align: center; }
+  main { padding: 32px 24px; }
+  img { width: 160px; height: 160px; border-radius: 36px; box-shadow: 0 12px 32px rgba(0,0,0,.35); }
+  h1 { margin: 28px 0 8px; font-size: 28px; letter-spacing: .04em; }
+  p { margin: 0 0 28px; opacity: .85; font-size: 16px; }
+  a.abrir { display: inline-block; background: #ffffff; color: #17365d; text-decoration: none; font-weight: 700; font-size: 18px; padding: 14px 36px; border-radius: 999px; }
+</style>
+<script>
+  var destino = "https://script.google.com/macros/s/AKfycbzKjK5HG9yFPF2JPMB1xWiATYb92WaC2zBuhzab-P3v7b_tcIfddlhvZV28dG-jQYiV/exec";
+  var jaFoi = false;
+  function abrir() { if (!jaFoi) { jaFoi = true; window.location.replace(destino); } }
+  window.addEventListener("DOMContentLoaded", function () {
+    setTimeout(abrir, 800);
+    document.addEventListener("click", abrir);
+    document.addEventListener("touchstart", abrir, { passive: true });
+  });
+</script>
+</head>
+<body>
+<main>
+<img src="../icons/icon-192.png" alt="Ícone do PONTO LOJA — Disk Pão" width="160" height="160">
+<h1>PONTO LOJA — Disk Pão</h1>
+<p>Abrindo o sistema de ponto da loja…</p>
+<a class="abrir" href="https://script.google.com/macros/s/AKfycbzKjK5HG9yFPF2JPMB1xWiATYb92WaC2zBuhzab-P3v7b_tcIfddlhvZV28dG-jQYiV/exec">Abrir</a>
+</main>
+</body>
+</html>
