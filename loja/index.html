@@ -192,7 +192,7 @@
 
     <div class="logo"><span class="marca-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M12 8C12 5 10 3 7 3c0 3 2 5 5 5z"/><path d="M12 8c0-3 2-5 5-5 0 3-2 5-5 5z"/><path d="M12 13c0-3-2-5-5-5 0 3 2 5 5 5z"/><path d="M12 13c0-3 2-5 5-5 0 3-2 5 5 5z"/><path d="M12 18c0-3-2-5-5-5 0 3 2 5 5 5z"/><path d="M12 18c0-3 2-5 5-5 0 3-2 5 5 5z"/></svg></span>DISK PÃO</div>
 
-    <div class="titulo">TOTEM DE PONTO • LOJA <span class="versao-totem">v45</span></div>
+    <div class="titulo">TOTEM DE PONTO • LOJA <span class="versao-totem">v46</span></div>
 
     <div class="topo-paisagem"><div class="relogio"><div id="relogio" class="relogio-hora">--:--:--</div><div id="dataHoje" class="relogio-data"></div></div>
 
@@ -243,6 +243,10 @@
           VOLTA ALMOÇO
         </button>
 
+        <button type="button" id="btnSaidaLanche1" class="botao almoco" data-tipo="SAIDA LANCHE 1" onclick="registrar('SAIDA LANCHE 1')">SAÍDA LANCHE 1</button>
+        <button type="button" id="btnVoltaLanche1" class="botao volta" data-tipo="VOLTA LANCHE 1" onclick="registrar('VOLTA LANCHE 1')">VOLTA LANCHE 1</button>
+        <button type="button" id="btnSaidaLanche2" class="botao almoco" data-tipo="SAIDA LANCHE 2" onclick="registrar('SAIDA LANCHE 2')">SAÍDA LANCHE 2</button>
+        <button type="button" id="btnVoltaLanche2" class="botao volta" data-tipo="VOLTA LANCHE 2" onclick="registrar('VOLTA LANCHE 2')">VOLTA LANCHE 2</button>
         <button
           type="button"
           id="btnSaida"
@@ -377,14 +381,14 @@
       var btnEntrada = document.getElementById("btnEntrada");
       var btnSaidaAlmoco = document.getElementById("btnSaidaAlmoco");
       var btnVoltaAlmoco = document.getElementById("btnVoltaAlmoco");
-      var btnSaida = document.getElementById("btnSaida");
+      var btnSaidaLanche1 = document.getElementById("btnSaidaLanche1"); var btnVoltaLanche1 = document.getElementById("btnVoltaLanche1"); var btnSaidaLanche2 = document.getElementById("btnSaidaLanche2"); var btnVoltaLanche2 = document.getElementById("btnVoltaLanche2"); var btnSaida = document.getElementById("btnSaida");
 
       if (btnEntrada) btnEntrada.style.display = "block";
       if (btnSaidaAlmoco) btnSaidaAlmoco.style.display = "block";
       if (btnVoltaAlmoco) btnVoltaAlmoco.style.display = "block";
-      if (btnSaida) btnSaida.style.display = "block";
+      if (btnSaidaLanche1) btnSaidaLanche1.style.display = "none"; if (btnVoltaLanche1) btnVoltaLanche1.style.display = "none"; if (btnSaidaLanche2) btnSaidaLanche2.style.display = "none"; if (btnVoltaLanche2) btnVoltaLanche2.style.display = "none"; if (btnSaida) btnSaida.style.display = "block";
 
-      if (tipoJornada === "SEM_INTERVALO" || tipoJornada === "HORA CORRIDA") {
+      if (tipoJornada === "TURNO CORRIDO") { if (btnSaidaAlmoco) btnSaidaAlmoco.style.display = "none"; if (btnVoltaAlmoco) btnVoltaAlmoco.style.display = "none"; if (btnSaidaLanche1) btnSaidaLanche1.style.display = "block"; if (btnVoltaLanche1) btnVoltaLanche1.style.display = "block"; if (btnSaidaLanche2) btnSaidaLanche2.style.display = "block"; if (btnVoltaLanche2) btnVoltaLanche2.style.display = "block"; } else if (tipoJornada === "SEM_INTERVALO" || tipoJornada === "HORA CORRIDA") {
 
         if (btnSaidaAlmoco) btnSaidaAlmoco.style.display = "none";
         if (btnVoltaAlmoco) btnVoltaAlmoco.style.display = "none";
@@ -400,7 +404,7 @@
         "btnEntrada",
         "btnSaidaAlmoco",
         "btnVoltaAlmoco",
-        "btnSaida"
+        "btnSaidaLanche1", "btnVoltaLanche1", "btnSaidaLanche2", "btnVoltaLanche2", "btnSaida"
       ];
 
       btns.forEach(function(id) {
@@ -420,7 +424,7 @@
         "btnEntrada",
         "btnSaidaAlmoco",
         "btnVoltaAlmoco",
-        "btnSaida"
+        "btnSaidaLanche1", "btnVoltaLanche1", "btnSaidaLanche2", "btnVoltaLanche2", "btnSaida"
       ];
 
       btns.forEach(function(id) {
@@ -464,7 +468,7 @@
 
         tipoJornadaDiv.innerText = "FOLGA";
 
-      } else if (resposta.tipoJornada === "SEM_INTERVALO" || resposta.tipoJornada === "HORA CORRIDA") {
+      } else if (resposta.tipoJornada === "TURNO CORRIDO") { tipoJornadaDiv.innerText = "TURNO CORRIDO — 2 LANCHES DE 15 MIN"; } else if (resposta.tipoJornada === "SEM_INTERVALO" || resposta.tipoJornada === "HORA CORRIDA") {
 
         tipoJornadaDiv.innerText = "JORNADA SEM INTERVALO";
 
